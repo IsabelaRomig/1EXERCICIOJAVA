@@ -1,0 +1,98 @@
+package com.mycompany.atividades;
+
+import java.util.Scanner;
+
+public class Atividades {
+    public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+//Atividade 1
+        System.out.println("Digite uma frase:");
+        String frase = sc.nextLine();
+        System.out.println("A frase tem " + frase.length() + " caracteres.");
+//Atividade 2
+        System.out.println("Digite o primeiro nome:");
+        String nome1 = sc.nextLine();
+        System.out.println("Agora, digite o segundo nome:");
+        String nome2 = sc.nextLine();
+        if (nome1.equals(nome2)) {
+            System.out.println("Os nomes são iguais.");
+        } else {
+            System.out.println("Os nomes são diferentes.");
+        }
+//Atividade 3
+        System.out.println("Digite uma palavra ou frase:");
+        String textoOriginal = sc.nextLine();
+        String textoMaiusculas = textoOriginal.toUpperCase();
+        String textoMinusculas = textoOriginal.toLowerCase();
+        System.out.println("Versão em maiúsculas: " + textoMaiusculas);
+        System.out.println("Versão em minúsculas: " + textoMinusculas);
+//Atividade 4
+        System.out.println("Digite uma palavra:");
+        String palavra = sc.nextLine();
+        String palavraInvertida = new StringBuilder(palavra).reverse().toString();
+        if (palavra.equals(palavraInvertida)) {
+            System.out.println("A palavra \"" + palavra + "\" é um palíndromo.");
+        } else {
+            System.out.println("A palavra \"" + palavra + "\" não é um palíndromo.");
+        }
+//Atividade 5
+        System.out.println("Digite uma frase:");
+        String fraseat4 = sc.nextLine();
+        if (fraseat4.length() >= 5) {
+                String subString = fraseat4.substring(0, 5);
+                System.out.println("Os 5 primeiros caracteres são: " + subString);
+        } else {
+            System.out.println("A frase é muito curta para extrair 5 caracteres.");
+        }
+//Atividade 6
+        System.out.println("Digite uma frase:");
+        String fraseOriginal = sc.nextLine();
+        String fraseModificada = fraseOriginal.replace('a', 'e');
+        System.out.println("A frase modificada é: " + fraseModificada);
+//Atividade 7
+        System.out.println("Digite uma frase:");
+        String fraseat7 = sc.nextLine();
+        int contador = 0;
+        String fraseMinuscula = fraseat7.toLowerCase();
+        for (int i = 0; i < fraseMinuscula.length(); i++) {
+            char caractere = fraseMinuscula.charAt(i);
+            if (caractere == 'a' || caractere == 'e' || caractere == 'i' || caractere == 'o' || caractere == 'u') {
+                contador++;
+            }
+        }
+        System.out.println("A frase possui " + contador + " vogais.");
+//Atividade 8
+        System.out.println("Por favor, digite seu nome completo:");
+        String nomeComEspacos = sc.nextLine();
+        String nomeLimpo = nomeComEspacos.trim();
+        System.out.println("Seu nome limpo é: \"" + nomeLimpo + "\"");
+//Atividade 9
+        System.out.println("Digite uma frase completa:");
+        String fraseat9 = sc.nextLine();
+        System.out.println("Digite a palavra que você quer buscar na frase:");
+        String palavraBusca = sc.nextLine();
+        boolean contem = fraseat9.contains(palavraBusca);
+        System.out.println("Frase:" + fraseat9);
+        System.out.println("Palavra buscada:" + palavraBusca);
+        if (contem) {
+            System.out.println("A palavra foi encontrada na frase.");
+        } else {
+            System.out.println("A palavra não foi encontrada na frase.");
+        }
+//Atividade 10
+        System.out.println("Digite o nome completo:");
+        String nomeCompleto = sc.nextLine();
+        String nomeFormatado = nomeCompleto.trim().toUpperCase();
+        String[] partesDoNome = nomeFormatado.split("\\s+");
+        StringBuilder iniciais = new StringBuilder();
+        for (String parte : partesDoNome) {
+            if (!parte.isEmpty()) {
+                char inicial = parte.charAt(0);
+                iniciais.append(inicial);
+            }
+        }
+        System.out.println("Nome Completo: " + nomeCompleto);
+        System.out.println("Iniciais Geradas: " + iniciais.toString());
+        sc.close();
+    }
+}
